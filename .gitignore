@@ -1,2 +1,5 @@
 # ignore the authentication file, use the provided shell script to generate one
 Authentication.h
+
+# ignore firmware builds
+build
