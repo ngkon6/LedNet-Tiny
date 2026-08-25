@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>LedNet Tiny DI - ESP32 based DMX generator</title>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="index.css" type="text/css">
+    </head>
+    <body>
+        <div id="grid-container">
+            <div id="grid-header">
+                <h1>LedNet Tiny DI <span>by ngkon</span></h1>
+            </div>
+            <div id="grid-faders" class="tile">
+                <h2>Loading...</h2>
+            </div>
+            <div id="grid-wifi" class="tile">
+                <label for="wifi-ssid">SSID:</label>
+                <input type="text" id="wifi-ssid" value="--wifi-ssid--">
+                <label for="wifi-pw">Password:</label>
+                <input type="password" id="wifi-pw" value="--wifi-pw--">
+                <button id="wifi-connect">Connect</button>
+                <button id="wifi-clear" class="danger">Erase</button>
+            </div>
+            <div id="grid-utils" class="tile">
+                <label for="led-color">LED color:</label>
+                <input type="color" id="led-color" value="--led-color--">
+                <button id="channel-reset" class="danger">Reset channels to 0</button>
+            </div>
+            <div id="grid-footer">
+                <footer>--version-- | LedNet Tiny DI on
+                    <a href="https://github.com/ngkon6/LedNet-Tiny-DI">GitHub</a>
+                    | Proudly made by <a href="https://ngkon.nl">ngkon</a>
+                </footer>
+            </div>
+        </div>
+        <script src="index.js"></script>
+    </body>
+</html>

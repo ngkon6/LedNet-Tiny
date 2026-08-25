@@ -1,0 +1,140 @@
+:root {
+    --bg-color: #3D3E3C;
+    --tile-color: #426639;
+    --fg-color: #fff;
+    --fg-color-shaded: #aaa;
+    --fg-color-danger: #faa;
+    --bg-hover-overlay: rgba(255, 255, 255, 0.2);
+    --bg-hover-danger-overlay: rgba(255, 170, 170, 0.2);
+
+    --gap: 24px;
+}
+
+html {
+    font-family: "CMG Sans", system-ui;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--fg-color);
+    width: calc(100vw - var(--gap) * 2);
+    height: calc(100vh - var(--gap) * 2);
+    margin: var(--gap);
+}
+
+#grid-container {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    gap: var(--gap);
+
+    grid-template-areas:
+      "header header"
+      "faders faders"
+      "wifi utils"
+      "footer footer";
+    grid-template-rows: 0fr auto 0fr 0fr;
+    grid-template-columns: 2fr 1fr;
+
+    & > * {
+        border-radius: 6px;
+    }
+}
+
+.tile {
+    background-color: var(--tile-color);
+}
+
+#grid-header {
+    grid-area: header;
+
+    h1 {
+        margin: 0;
+        text-transform: uppercase;
+        font-weight: 1000;
+        font-style: italic;
+        font-size: 3em;
+
+        span {
+            color: var(--fg-color-shaded);
+            font-size: 0.6em;
+        }
+    }
+}
+
+#grid-faders {
+    grid-area: faders;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    h2 { /* loading... */
+        width: 100%;
+        text-align: center;
+    }
+
+    .channel {
+        width: 27.5px;
+        height: min-content;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 4px;
+
+        input[type="range"] {
+            writing-mode: vertical-rl;
+            direction: rtl;
+        }
+    }
+}
+
+#grid-wifi {
+    grid-area: wifi;
+}
+#grid-utils {
+    grid-area: utils;
+}
+
+#grid-wifi, #grid-utils {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 0;
+
+    input, button {
+        height: 30px;
+        font-family: inherit;
+        color: inherit;
+        background-color: transparent;
+        border: 1px solid var(--fg-color);
+        padding: 0 4px;
+
+        button&.danger {
+            border-color: var(--fg-color-danger);
+            color: var(--fg-color-danger);
+            
+            &:hover { background-color: var(--bg-hover-danger-overlay); }
+        }
+        button&:hover {
+            cursor: pointer;
+            background-color: var(--bg-hover-overlay);
+        }
+    }
+}
+
+#grid-footer {
+    grid-area: footer;
+
+    footer {
+        text-align: center;
+        margin-bottom: var(--gap);
+    }
+    a, a:visited {
+        color: var(--fg-color);
+        text-decoration: underline;
+    }
+    a:hover {
+        text-decoration: none;
+    }
+}
